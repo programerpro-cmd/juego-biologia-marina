@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Juego de Biología Marina</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        background: radial-gradient(circle at top, #0ea5e9, #0f172a 55%);
+      }
+      main {
+        width: min(92vw, 680px);
+        padding: 2rem;
+        border-radius: 1rem;
+        background: rgba(15, 23, 42, 0.72);
+        color: #e2e8f0;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+        backdrop-filter: blur(4px);
+      }
+      h1 {
+        margin: 0 0 0.75rem;
+      }
+      p {
+        line-height: 1.5;
+        margin: 0.25rem 0 1rem;
+      }
+      button {
+        border: 0;
+        border-radius: 999px;
+        padding: 0.7rem 1.2rem;
+        background: #22d3ee;
+        color: #082f49;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      #mensaje {
+        margin-top: 1rem;
+        font-weight: 600;
+        min-height: 1.5rem;
+      }
+      .indice {
+        margin-top: 1.5rem;
+        padding-top: 1rem;
+        border-top: 1px solid rgba(226, 232, 240, 0.35);
+      }
+      .indice h2 {
+        margin: 0 0 0.75rem;
+        font-size: 1.1rem;
+      }
+      .indice ul {
+        margin: 0;
+        padding-left: 1.2rem;
+      }
+      .indice li {
+        margin: 0.35rem 0;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>🌊 Juego de Biología Marina</h1>
+      <p>
+        ¡Bienvenido! Este es el nuevo <strong>index</strong> inicial del juego. Aquí podrás empezar la aventura
+        submarina.
+      </p>
+      <button id="iniciar" type="button">Iniciar partida</button>
+      <p id="mensaje" aria-live="polite"></p>
+
+      <section class="indice" aria-labelledby="indice-peces-titulo">
+        <h2 id="indice-peces-titulo">🐟 Índice de peces investigados</h2>
+        <ul id="lista-peces-investigados"></ul>
+      </section>
+    </main>
+
+    <script>
+      const boton = document.querySelector('#iniciar');
+      const mensaje = document.querySelector('#mensaje');
+      const listaPeces = document.querySelector('#lista-peces-investigados');
+
+      const pecesInvestigados = [
+        'Pez payaso (Amphiprion ocellaris)',
+        'Caballito de mar (Hippocampus kuda)',
+        'Pez luna (Mola mola)',
+        'Pez león (Pterois volitans)',
+        'Mero gigante (Epinephelus lanceolatus)'
+      ];
+
+      pecesInvestigados.forEach((pez) => {
+        const item = document.createElement('li');
+        item.textContent = pez;
+        listaPeces.appendChild(item);
+      });
+
+      boton.addEventListener('click', () => {
+        mensaje.textContent = `¡Partida iniciada! Tienes ${pecesInvestigados.length} peces investigados en tu índice.`;
+      });
+    </script>
+  </body>
+</html>
