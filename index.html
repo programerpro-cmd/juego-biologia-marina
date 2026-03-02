@@ -46,6 +46,22 @@
         font-weight: 600;
         min-height: 1.5rem;
       }
+      .indice {
+        margin-top: 1.5rem;
+        padding-top: 1rem;
+        border-top: 1px solid rgba(226, 232, 240, 0.35);
+      }
+      .indice h2 {
+        margin: 0 0 0.75rem;
+        font-size: 1.1rem;
+      }
+      .indice ul {
+        margin: 0;
+        padding-left: 1.2rem;
+      }
+      .indice li {
+        margin: 0.35rem 0;
+      }
     </style>
   </head>
   <body>
@@ -57,14 +73,34 @@
       </p>
       <button id="iniciar" type="button">Iniciar partida</button>
       <p id="mensaje" aria-live="polite"></p>
+
+      <section class="indice" aria-labelledby="indice-peces-titulo">
+        <h2 id="indice-peces-titulo">🐟 Índice de peces investigados</h2>
+        <ul id="lista-peces-investigados"></ul>
+      </section>
     </main>
 
     <script>
       const boton = document.querySelector('#iniciar');
       const mensaje = document.querySelector('#mensaje');
+      const listaPeces = document.querySelector('#lista-peces-investigados');
+
+      const pecesInvestigados = [
+        'Pez payaso (Amphiprion ocellaris)',
+        'Caballito de mar (Hippocampus kuda)',
+        'Pez luna (Mola mola)',
+        'Pez león (Pterois volitans)',
+        'Mero gigante (Epinephelus lanceolatus)'
+      ];
+
+      pecesInvestigados.forEach((pez) => {
+        const item = document.createElement('li');
+        item.textContent = pez;
+        listaPeces.appendChild(item);
+      });
 
       boton.addEventListener('click', () => {
-        mensaje.textContent = '¡Partida iniciada! Prepárate para explorar el océano.';
+        mensaje.textContent = `¡Partida iniciada! Tienes ${pecesInvestigados.length} peces investigados en tu índice.`;
       });
     </script>
   </body>
